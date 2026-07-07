@@ -910,11 +910,11 @@
           <span class="lbl">Comprovante de pagamento (PIX)</span>
           <div class="upload-area" id="uploadArea">
             <input type="file" id="comprovante" accept="image/*,.pdf" style="display:none;">
-            <div class="upload-inner" id="uploadInner" onclick="document.getElementById('comprovante').click()">
+            <label class="upload-inner" id="uploadInner" for="comprovante">
               <div class="upload-icon">📎</div>
               <div class="upload-text">Clique para anexar o comprovante</div>
               <div class="upload-hint">Imagem ou PDF — opcional, pode pagar no dia</div>
-            </div>
+            </label>
             <div class="upload-preview" id="uploadPreview" style="display:none;"></div>
           </div>
         </label>
@@ -1057,7 +1057,7 @@
         preview.innerHTML = `
       <span class="file-icon">${icon}</span>
       <span class="file-name">${file.name}</span>
-      <span class="file-change" onclick="document.getElementById('comprovante').click()">Trocar</span>
+      <label class="file-change" for="comprovante">Trocar</label>
     `;
       } else {
         resetUploadComprovante();
