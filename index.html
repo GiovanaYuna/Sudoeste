@@ -634,51 +634,6 @@
       margin-bottom: 16px;
     }
 
-    .preco-box {
-      background: rgba(53, 196, 111, .08);
-      border: 1px solid rgba(53, 196, 111, .3);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .preco-box .preco-title {
-      font-weight: 800;
-      color: #9ff0bd;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .preco-box table {
-      margin-top: 6px;
-    }
-
-    .preco-box th,
-    .preco-box td {
-      padding: 6px 12px 6px 0;
-      border-bottom: none;
-      font-size: 12.5px;
-      white-space: normal;
-    }
-
-    .preco-box th {
-      color: var(--ink-dim);
-      text-transform: none;
-      font-size: 12px;
-    }
-
-    .preco-antecipado {
-      color: #5fe695;
-      font-weight: 700;
-    }
-
-    .preco-dia {
-      color: var(--warn);
-      font-weight: 700;
-    }
-
     .empty {
       text-align: center;
       color: var(--ink-dim);
@@ -859,27 +814,7 @@
         </div>
       </div>
 
-      <div class="preco-box">
-        <span class="preco-title">💡 Café da manhã e almoço antecipados saem mais barato!</span>
-        Reserve agora pelo formulário e pague menos. Se deixar para pagar no dia, o valor é maior.
-        <table>
-          <tr>
-            <th></th>
-            <th>Antecipado (reserva)</th>
-            <th>No dia</th>
-          </tr>
-          <tr>
-            <td>Café da manhã</td>
-            <td class="preco-antecipado">R$ 10,00</td>
-            <td class="preco-dia">R$ 15,00</td>
-          </tr>
-          <tr>
-            <td>Almoço</td>
-            <td class="preco-antecipado">R$ 35,00</td>
-            <td class="preco-dia">R$ 40,00</td>
-          </tr>
-        </table>
-      </div>
+      <div class="ok-banner" id="okBanner">Inscrição enviada com sucesso! Sua dupla já está na planilha.</div>
 
       <form class="panel" id="formInscricao">
         <h3>Dados da dupla</h3>
@@ -930,10 +865,10 @@
           </div>
         </label>
 
-        <label class="field"><span class="lbl">Reserva de café da manhã (R$ 10,00 antecipado) — quantidade<em>*</em></span>
+        <label class="field"><span class="lbl">Reserva de café da manhã (R$ 10,00) — quantidade<em>*</em></span>
           <div class="qtdgrid" id="cafeManhaGrid"></div>
         </label>
-        <label class="field"><span class="lbl">Reserva de almoço (R$ 35,00 antecipado) — quantidade<em>*</em></span>
+        <label class="field"><span class="lbl">Reserva de almoço (R$ 40,00) — quantidade<em>*</em></span>
           <div class="qtdgrid" id="cafeAlmocoGrid"></div>
         </label>
 
@@ -953,7 +888,7 @@
             <span class="rl-val zero" id="rCafeManha">R$ 0,00</span>
           </div>
           <div class="resumo-linha">
-            <span class="rl-desc">Almoço — <span id="rAlmocoQtd">0</span> × R$ 35,00</span>
+            <span class="rl-desc">Almoço — <span id="rAlmocoQtd">0</span> × R$ 40,00</span>
             <span class="rl-val zero" id="rAlmoco">R$ 0,00</span>
           </div>
           <div class="resumo-total-row">
@@ -966,26 +901,26 @@
           <div class="pix-info">
             <b>Chave PIX (e-mail):</b> artefinalizada@gmail.com<br>
             <b>Conta:</b> Sicredi Ucens<br>
-            <b>Valores:</b> Inscrição R$ 40,00/atleta · Café da manhã R$ 10,00/un (antecipado) · Almoço R$ 35,00/un (antecipado)<br>
+            <b>Valores:</b> Inscrição R$ 40,00/atleta · Café da manhã R$ 10,00/un · Refeição R$ 40,00/un<br>
             <span class="pix-copy" id="pixCopyBtn">📋 Copiar chave PIX</span>
           </div>
         </div>
 
         <label class="field">
-          <span class="lbl">Comprovante de pagamento (PIX)</span>
+          <span class="lbl">Comprovante de pagamento (PIX)<em id="lblComprovanteObr"
+              style="color:var(--orange);font-style:normal;margin-left:4px;display:none;">*</em></span>
           <div class="upload-area" id="uploadArea">
             <input type="file" id="comprovante" accept="image/*,.pdf" style="display:none;">
             <label class="upload-inner" id="uploadInner" for="comprovante">
               <div class="upload-icon">📎</div>
               <div class="upload-text">Clique para anexar o comprovante</div>
-              <div class="upload-hint">Imagem ou PDF — opcional, pode pagar no dia</div>
+              <div class="upload-hint" id="uploadHint">Imagem ou PDF — opcional, pode pagar no dia</div>
             </label>
             <div class="upload-preview" id="uploadPreview" style="display:none;"></div>
           </div>
         </label>
 
         <button type="submit" class="btn">Enviar inscrição</button>
-        <div class="ok-banner" id="okBanner">Inscrição enviada com sucesso! Sua dupla já está na planilha.</div>
       </form>
     </section>
 
@@ -1035,7 +970,7 @@
       const cafe = parseInt(document.querySelector('input[name=cafeManha]:checked')?.value || 0);
       const almoco = parseInt(document.querySelector('input[name=cafeAlmoco]:checked')?.value || 0);
       const vCafe = cafe * 10;
-      const vAlmoco = almoco * 35;
+      const vAlmoco = almoco * 40;
       const total = 80 + vCafe + vAlmoco;
 
       document.getElementById('rCafeQtd').textContent = cafe;
@@ -1054,15 +989,23 @@
     document.getElementById('cafeManhaGrid').addEventListener('change', atualizarResumo);
     document.getElementById('cafeAlmocoGrid').addEventListener('change', atualizarResumo);
 
-    // ---------- retirada obrigatória só se reservou café/almoço ----------
+    // ---------- retirada e comprovante obrigatórios só se reservou café/almoço ----------
     function atualizarRetiradaObrigatoria() {
       const cafe = parseInt(document.querySelector('input[name=cafeManha]:checked')?.value || 0);
       const almoco = parseInt(document.querySelector('input[name=cafeAlmoco]:checked')?.value || 0);
       const input = document.getElementById('nomeRetirada');
       const lbl = document.getElementById('lblRetiradaObr');
+      const lblComp = document.getElementById('lblComprovanteObr');
+      const hint = document.getElementById('uploadHint');
       const precisa = (cafe > 0 || almoco > 0);
       input.required = precisa;
       lbl.style.display = precisa ? 'inline' : 'none';
+      lblComp.style.display = precisa ? 'inline' : 'none';
+      if (hint) {
+        hint.textContent = precisa
+          ? 'Imagem ou PDF — obrigatório para quem reservou café/almoço'
+          : 'Imagem ou PDF — opcional, pode pagar no dia';
+      }
     }
     document.getElementById('cafeManhaGrid').addEventListener('change', atualizarRetiradaObrigatoria);
     document.getElementById('cafeAlmocoGrid').addEventListener('change', atualizarRetiradaObrigatoria);
@@ -1131,7 +1074,7 @@
     });
 
     // ---------- Google Apps Script integration ----------
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwn1gKurMxP_Q-0OWwhMWCSz_kQEQQXOZ2XvId5AbqqbiKBpZYgRotvkWq0WY1JKAQ9/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxIl3gns9t1_fhU_qIU0A1zn_J3HpuN3TlfvV-Fm1YxcPc9LIvao-aO4UxAC2EDzIM6/exec';
 
     // converte o arquivo escolhido em base64 (sem o prefixo "data:...;base64,")
     function arquivoParaBase64(file) {
@@ -1166,11 +1109,21 @@
         return;
       }
 
+      const cafe = parseInt(document.querySelector('input[name=cafeManha]:checked')?.value || 0);
+      const almoco = parseInt(document.querySelector('input[name=cafeAlmoco]:checked')?.value || 0);
+      const precisaComprovante = (cafe > 0 || almoco > 0);
       const arquivoComprovante = document.getElementById('comprovante').files[0] || null;
+
+      // comprovante obrigatório quando há reserva de café/almoço
+      if (precisaComprovante && !arquivoComprovante) {
+        alert('Por favor, anexe o comprovante de pagamento. O comprovante é obrigatório para quem reservou café da manhã e/ou almoço.');
+        document.getElementById('uploadArea').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
 
       // limite de 8MB pro comprovante (o Apps Script tem limite de tamanho de requisição)
       if (arquivoComprovante && arquivoComprovante.size > 8 * 1024 * 1024) {
-        alert('O comprovante é muito grande (máx. 8MB). Escolha um arquivo menor ou pague no dia.');
+        alert('O comprovante é muito grande (máx. 8MB). Escolha um arquivo menor ou compacte a imagem.');
         return;
       }
 
