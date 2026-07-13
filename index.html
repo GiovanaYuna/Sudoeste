@@ -474,7 +474,7 @@
       padding: 14px 16px;
       border-radius: 10px;
       font-size: 13.5px;
-      margin-bottom: 18px;
+      margin-top: 16px;
       display: none;
     }
 
@@ -814,7 +814,32 @@
         </div>
       </div>
 
-      <div class="ok-banner" id="okBanner">Inscrição enviada com sucesso! Sua dupla já está na planilha.</div>
+      <div class="warn-box">
+        <b>Café da manhã e almoço saem mais baratos pagando antecipado via PIX. Quem reservar antecipado precisa anexar o comprovante de pagamento.</b>
+        <div class="tablewrap" style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Antecipado (PIX)</th>
+                <th>No dia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Café da manhã</td>
+                <td>R$ 10,00</td>
+                <td>R$ 15,00</td>
+              </tr>
+              <tr>
+                <td>Almoço</td>
+                <td>R$ 35,00</td>
+                <td>R$ 40,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       <form class="panel" id="formInscricao">
         <h3>Dados da dupla</h3>
@@ -865,10 +890,10 @@
           </div>
         </label>
 
-        <label class="field"><span class="lbl">Reserva de café da manhã (R$ 10,00) — quantidade<em>*</em></span>
+        <label class="field"><span class="lbl">Reserva de café da manhã — quantidade<em>*</em></span>
           <div class="qtdgrid" id="cafeManhaGrid"></div>
         </label>
-        <label class="field"><span class="lbl">Reserva de almoço (R$ 40,00) — quantidade<em>*</em></span>
+        <label class="field"><span class="lbl">Reserva de almoço — quantidade<em>*</em></span>
           <div class="qtdgrid" id="cafeAlmocoGrid"></div>
         </label>
 
@@ -884,11 +909,11 @@
             <span class="rl-val" id="rInscricao">R$ 80,00</span>
           </div>
           <div class="resumo-linha">
-            <span class="rl-desc">Café da manhã — <span id="rCafeQtd">0</span> × R$ 10,00</span>
+            <span class="rl-desc">Café da manhã (antecipado) — <span id="rCafeQtd">0</span> × R$ 10,00</span>
             <span class="rl-val zero" id="rCafeManha">R$ 0,00</span>
           </div>
           <div class="resumo-linha">
-            <span class="rl-desc">Almoço — <span id="rAlmocoQtd">0</span> × R$ 40,00</span>
+            <span class="rl-desc">Almoço (antecipado) — <span id="rAlmocoQtd">0</span> × R$ 35,00</span>
             <span class="rl-val zero" id="rAlmoco">R$ 0,00</span>
           </div>
           <div class="resumo-total-row">
@@ -901,7 +926,8 @@
           <div class="pix-info">
             <b>Chave PIX (e-mail):</b> artefinalizada@gmail.com<br>
             <b>Conta:</b> Sicredi Ucens<br>
-            <b>Valores:</b> Inscrição R$ 40,00/atleta · Café da manhã R$ 10,00/un · Refeição R$ 40,00/un<br>
+            <b>Valores:</b> Inscrição R$ 40,00/atleta · Café da manhã R$ 10,00 antecipado (R$ 15,00 no dia) ·
+            Almoço R$ 35,00 antecipado (R$ 40,00 no dia)<br>
             <span class="pix-copy" id="pixCopyBtn">📋 Copiar chave PIX</span>
           </div>
         </div>
@@ -921,6 +947,8 @@
         </label>
 
         <button type="submit" class="btn">Enviar inscrição</button>
+
+        <div class="ok-banner" id="okBanner">Inscrição enviada com sucesso! Sua dupla já está na planilha.</div>
       </form>
     </section>
 
@@ -965,12 +993,16 @@
     buildQtdGrid('cafeAlmocoGrid', 'cafeAlmoco', 10);
 
     // ---------- resumo de valores ----------
+    // preços antecipados (pagos via PIX antes do evento)
+    const PRECO_CAFE_ANTECIPADO = 10;
+    const PRECO_ALMOCO_ANTECIPADO = 35;
+
     function fmt(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
     function atualizarResumo() {
       const cafe = parseInt(document.querySelector('input[name=cafeManha]:checked')?.value || 0);
       const almoco = parseInt(document.querySelector('input[name=cafeAlmoco]:checked')?.value || 0);
-      const vCafe = cafe * 10;
-      const vAlmoco = almoco * 40;
+      const vCafe = cafe * PRECO_CAFE_ANTECIPADO;
+      const vAlmoco = almoco * PRECO_ALMOCO_ANTECIPADO;
       const total = 80 + vCafe + vAlmoco;
 
       document.getElementById('rCafeQtd').textContent = cafe;
@@ -1003,8 +1035,8 @@
       lblComp.style.display = precisa ? 'inline' : 'none';
       if (hint) {
         hint.textContent = precisa
-          ? 'Imagem ou PDF — obrigatório para quem reservou café/almoço'
-          : 'Imagem ou PDF — opcional, pode pagar no dia';
+          ? 'Imagem ou PDF — obrigatório para quem reservou café/almoço antecipado'
+          : 'Imagem ou PDF — opcional, pode pagar no dia (valores mais altos no dia)';
       }
     }
     document.getElementById('cafeManhaGrid').addEventListener('change', atualizarRetiradaObrigatoria);
@@ -1165,12 +1197,14 @@
         if (typeof atualizarResumo === 'function') atualizarResumo();
         const banner = document.getElementById('okBanner');
         banner.style.display = 'block';
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         setTimeout(() => banner.style.display = 'none', 4000);
       } catch (err) {
         // mesmo com erro de rede, o dado pode ter sido salvo — avisa sem assustar
         console.warn('Aviso pós-envio:', err);
         const banner = document.getElementById('okBanner');
         banner.style.display = 'block';
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         setTimeout(() => banner.style.display = 'none', 4000);
         document.getElementById('formInscricao').reset();
         resetUploadComprovante();
